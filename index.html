@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>古人灵魂鉴定 · 你是哪位古代名人</title>
+<style>
+  :root{
+    --paper:#f6f2e9;
+    --paper-2:#fffdf7;
+    --ink:#2b2926;
+    --ink-soft:#6b655c;
+    --line:#ddd3c0;
+    --seal:#a4402f;
+    --gold:#b08b4f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 18%, rgba(176,139,79,.09), transparent 32%),
+      radial-gradient(circle at 88% 78%, rgba(79,139,123,.08), transparent 34%),
+      var(--paper);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.42;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.055'/></svg>");
+  }
+  button{font-family:inherit;cursor:pointer}
+  .screen{display:none;max-width:860px;margin:0 auto;padding:48px 22px 70px;position:relative}
+  .screen.active{display:block;animation:rise .55s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ---------- intro ---------- */
+  .intro-wrap{text-align:center;padding-top:5vh}
+  .seal{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:58px;height:58px;border:2px solid var(--seal);color:var(--seal);
+    font-size:28px;line-height:1;border-radius:4px;transform:rotate(-4deg);
+    box-shadow:inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--seal);
+  }
+  .eyebrow{letter-spacing:.42em;font-size:13px;color:var(--gold);margin:26px 0 12px;text-indent:.42em}
+  h1{font-size:clamp(40px,8vw,76px);margin:0;letter-spacing:.08em;font-weight:600;line-height:1.25}
+  h1 .accent{color:var(--seal)}
+  .subtitle{font-size:17px;color:var(--ink-soft);margin:20px auto 0;max-width:520px;line-height:1.9}
+  .ink-orbit{width:260px;height:260px;margin:34px auto 10px;position:relative}
+  .ink-orbit svg{width:100%;height:100%}
+  .main-btn{
+    margin-top:34px;background:var(--ink);color:#fbf7ed;border:none;
+    padding:15px 46px;font-size:17px;letter-spacing:.16em;border-radius:2px;
+    box-shadow:0 10px 24px rgba(43,41,38,.16);transition:.25s ease;
+  }
+  .main-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(43,41,38,.22);background:#3d3832}
+  .ghost-btn{background:transparent;color:var(--ink-soft);border:1px solid var(--line);padding:12px 24px;font-size:14px;letter-spacing:.1em;border-radius:2px;transition:.2s}
+  .ghost-btn:hover{border-color:var(--ink-soft);color:var(--ink)}
+  .fine-print{margin-top:28px;font-size:12px;color:#9a9184;letter-spacing:.1em}
+  .cast{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:32px auto 0;max-width:600px}
+  .cast-item{width:74px;text-align:center}
+  .cast-item img{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px;border:1px solid #d9cdb8;box-shadow:0 3px 10px rgba(80,65,40,.08)}
+  .cast-item span{font-size:12px;color:#8b7f6f;letter-spacing:.08em}
+  .hero-avatar{width:138px;height:138px;margin:6px auto 16px;border-radius:50%;overflow:hidden;background:#efe7d7;border:4px solid var(--paper-2);box-shadow:0 0 0 1px #d6c9b1,0 10px 24px rgba(80,65,40,.14)}
+  .hero-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .mini-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;object-fit:cover;border:1px solid #d8cdb8}
+
+  /* ---------- quiz ---------- */
+  .quiz-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}
+  .quiz-head .brand{font-size:14px;letter-spacing:.24em;color:var(--gold)}
+  .counter{font-size:15px;color:var(--ink-soft)}
+  .counter b{font-size:27px;color:var(--seal);font-weight:600;margin-right:3px}
+  .progress-track{height:3px;background:#e6dfd1;margin:20px 0 46px;border-radius:2px;overflow:hidden}
+  .progress-fill{height:100%;width:0;background:var(--seal);transition:width .4s ease}
+  .q-index{font-size:13px;letter-spacing:.3em;color:var(--gold);margin-bottom:14px}
+  .question{font-size:clamp(24px,4vw,36px);line-height:1.5;margin:0 0 34px;font-weight:600}
+  .options{display:grid;gap:14px}
+  .option{
+    display:flex;gap:18px;align-items:flex-start;text-align:left;
+    background:var(--paper-2);border:1px solid var(--line);border-radius:3px;
+    padding:19px 22px;color:var(--ink);font-size:16px;line-height:1.6;
+    transition:.22s ease;position:relative;overflow:hidden;width:100%;
+  }
+  .option::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--seal);transform:scaleY(0);transform-origin:bottom;transition:.22s}
+  .option:hover{border-color:#c2b498;transform:translateX(5px);box-shadow:0 6px 18px rgba(80,65,40,.07)}
+  .option:hover::after{transform:scaleY(1)}
+  .option .letter{width:30px;height:30px;flex:0 0 30px;border:1px solid #cfc4ad;color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:14px;border-radius:50%;margin-top:2px}
+  .option:hover .letter{background:var(--seal);border-color:var(--seal);color:#fff}
+  .quiz-footer{margin-top:30px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#9a9184}
+  kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:1px 6px;font-size:11px;color:var(--ink-soft);font-family:ui-monospace,monospace}
+
+  /* ---------- result ---------- */
+  .result-top{text-align:center;padding-top:10px}
+  .result-top .eyebrow{margin-top:0}
+  .hero-name{font-size:clamp(50px,10vw,92px);letter-spacing:.18em;margin:6px 0 4px;text-indent:.18em;line-height:1.2}
+  .hero-title{font-size:17px;color:var(--ink-soft);letter-spacing:.16em}
+  .match-line{margin:22px auto 0;display:inline-flex;align-items:baseline;gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 26px}
+  .match-line span{font-size:13px;letter-spacing:.2em;color:var(--ink-soft)}
+  .match-line b{font-size:39px;color:var(--seal);font-weight:600;line-height:1}
+  .match-line em{font-style:normal;font-size:17px;color:var(--seal)}
+  .result-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;margin-top:38px;align-items:start}
+  .panel{background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:26px 26px 28px;box-shadow:0 8px 26px rgba(80,65,40,.05)}
+  .panel h2{font-size:14px;letter-spacing:.28em;color:var(--gold);font-weight:500;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .radar-wrap{width:100%;max-width:370px;margin:0 auto}
+  .radar-wrap svg{width:100%;height:auto;display:block}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 20px}
+  .tag{font-size:13px;padding:5px 12px;border:1px solid #d9cdb6;color:#7a6446;border-radius:20px;background:#fbf7ee}
+  .portrait-text{font-size:15px;line-height:2.05;color:#4a453e;margin:0 0 16px;text-align:justify}
+  .micro{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+  .micro-row{display:flex;gap:10px;font-size:14px;line-height:1.8;margin-bottom:5px}
+  .micro-row .k{color:var(--gold);flex:0 0 68px;letter-spacing:.08em}
+  .micro-row .v{color:#514c44}
+  .alt-list{margin-top:22px}
+  .alt-row{display:flex;align-items:center;gap:12px;margin:11px 0;font-size:14px;color:var(--ink-soft)}
+  .alt-row .nm{width:56px;color:var(--ink);flex:0 0 56px}
+  .alt-bar{height:7px;background:#ebe4d6;border-radius:4px;flex:1;overflow:hidden}
+  .alt-bar i{display:block;height:100%;border-radius:4px}
+  .alt-row .pc{width:42px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+  .quote-card{margin:30px 0 0;text-align:center;font-size:19px;letter-spacing:.1em;color:#6a5b44;padding:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+  .actions .main-btn{margin:0;padding:13px 30px;font-size:15px}
+  @media(max-width:700px){
+    .screen{padding:30px 18px 60px}
+    .result-grid{grid-template-columns:1fr}
+    .intro-wrap{padding-top:2vh}
+    .ink-orbit{width:210px;height:210px}
+  }
+</style>
+</head>
+<body>
+
+<section class="screen active" id="intro">
+  <div class="intro-wrap">
+    <div class="seal">鉴</div>
+    <div class="eyebrow">古 今 灵 魂 对 照 实 验</div>
+    <h1>你是哪位<span class="accent">古代名人</span>？</h1>
+    <p class="subtitle">十二道题，不考知识，只照见性情。<br>看看你的性格，与千年前的哪一个灵魂最相近。</p>
+    <div class="ink-orbit">
+      <svg viewBox="0 0 260 260" aria-hidden="true">
+        <circle cx="130" cy="130" r="104" fill="none" stroke="#d8cdb8" stroke-width="1"/>
+        <circle cx="130" cy="130" r="88" fill="none" stroke="#e2d8c5" stroke-width="1" stroke-dasharray="3 7"/>
+        <path d="M64 164 C88 108, 128 74, 190 68 C168 118, 132 158, 64 164Z" fill="#3b3833" opacity=".9"/>
+        <path d="M76 176 C112 154, 150 132, 198 96" fill="none" stroke="#8b7b62" stroke-width="1.2" opacity=".8"/>
+        <circle cx="190" cy="68" r="4" fill="#a4402f"/>
+        <text x="130" y="243" text-anchor="middle" font-size="12" letter-spacing="5" fill="#a89a80" font-family="serif">观 其 所 好 · 知 其 所 归</text>
+      </svg>
+    </div>
+    <button class="main-btn" id="startBtn">开始鉴定</button>
+    <div class="fine-print">约 2 分钟 · 12 题 · 答案不收集、不上传</div>
+    <div class="cast" id="cast"></div>
+  </div>
+</section>
+
+<section class="screen" id="quiz">
+  <div class="quiz-head">
+    <div class="brand">古 人 灵 魂 鉴 定</div>
+    <div class="counter"><b id="qNum">01</b> / 12</div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="q-index" id="qIndex">第一问 · 性情</div>
+  <h2 class="question" id="qText"></h2>
+  <div class="options" id="options"></div>
+  <div class="quiz-footer">
+    <span><button class="ghost-btn" id="backBtn">上一题</button></span>
+    <span>可按 <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> 快速作答</span>
+  </div>
+</section>
+
+<section class="screen" id="result">
+  <div class="result-top">
+    <div class="eyebrow">鉴 定 结 果 · 你 的 古 人 画 像</div>
+    <div class="hero-avatar"><img id="heroAvatar" alt="匹配的古人卡通形象"></div>
+    <div class="hero-name" id="heroName"></div>
+    <div class="hero-title" id="heroTitle"></div>
+    <div class="match-line"><span>灵魂契合度</span><b id="matchNum"></b><em>%</em></div>
+  </div>
+
+  <div class="result-grid">
+    <div class="panel">
+      <h2>八 方 气 质 图</h2>
+      <div class="radar-wrap" id="radar"></div>
+      <div class="alt-list" id="altList"></div>
+    </div>
+    <div class="panel">
+      <h2>人 物 画 像</h2>
+      <div class="tags" id="tags"></div>
+      <p class="portrait-text" id="portrait"></p>
+      <div class="micro" id="micro"></div>
+    </div>
+  </div>
+
+  <div class="quote-card" id="quote"></div>
+  <div class="actions">
+    <button class="main-btn" id="saveBtn">保存画像卡片</button>
+    <button class="ghost-btn" id="copyBtn">复制分享文案</button>
+    <button class="ghost-btn" id="restartBtn">重新鉴定</button>
+  </div>
+</section>
+
+<script>
+const ARCH = {
+  libai: {name:'李白', title:'唐 · 诗仙 ｜ 浪漫自由的追光者', color:'#5b78a8', img:'avatars/libai.svg', tags:['浪漫','灵感','洒脱','表达力'],
+    portrait:'你心里住着一轮月亮，习惯用感受去丈量世界。规矩对你来说只是参考线，兴致来了，路本身就是目的地。你不缺才华与热情，缺的只是把一场灵感慢慢熬成长期工程的耐心。',
+    strength:'把平凡日子过成诗的能力', weak:'持久推进与琐碎收尾', role:'创作者、策划、开拓者', quote:'天生我材必有用，千金散尽还复来。'},
+  sushi: {name:'苏轼', title:'宋 · 东坡居士 ｜ 风雨里的乐观派', color:'#c98a4b', img:'avatars/sushi.svg', tags:['豁达','幽默','随遇而安','好人缘'],
+    portrait:'你有一种把逆境翻译成笑话的天赋。事情砸下来，你先稳住，再 find 一条能笑出来的缝隙。你不爱端着，也不急着证明什么，反而让身边的人都松下来。',
+    strength:'在变化中保持松弛与判断力', weak:'该狠心决断时过于温和', role:'协调者、内容人、团队润滑剂', quote:'竹杖芒鞋轻胜马，一蓑烟雨任平生。'},
+  zhuge: {name:'诸葛亮', title:'三国 · 卧龙 ｜ 未雨绸缪的谋略家', color:'#4f8b7b', img:'avatars/zhuge.svg', tags:['周密','克制','责任','远见'],
+    portrait:'你很少被表象带走。别人看到眼前一步，你已经在想第三步和退路。你靠秩序感建立安全感，答应下来的事一定会交代到底——只是偶尔把自己绷得太紧。',
+    strength:'把复杂局面拆成可执行步骤', weak:'想得太多、不肯放手', role:'规划者、研究者、项目负责人', quote:'非淡泊无以明志，非宁静无以致远。'},
+  caocao: {name:'曹操', title:'东汉末 · 魏武帝 ｜ 敢下注的实干家', color:'#b05a4a', img:'avatars/caocao.svg', tags:['果断','进取','格局','执行力'],
+    portrait:'你相信机会是抢来的，不是等来的。信息还没齐，你已敢先押上一步；局面越乱，你反而越清醒。你天生适合掌舵，但要小心把人当作棋盘上的子。',
+    strength:'在不确定中快速拍板并承担结果', weak:'忽略情绪与过度掌控', role:'创业者、决策者、破局者', quote:'对酒当歌，人生几何！'},
+  taoyuan: {name:'陶渊明', title:'东晋 · 五柳先生 ｜ 忠于本心的隐士', color:'#7a9b6a', img:'avatars/taoyuan.svg', tags:['淡泊','自洽','慢节奏','清醒'],
+    portrait:'你对热闹天然保持一点距离，更在意日子是不是自己的。别人追逐的赛道，你未必想上；你守着一小块自留地，反而活得更真。要记得：不争不等于放弃本该属于你的。',
+    strength:'过滤噪音、守住自己的节奏', weak:'不擅长争取与表达诉求', role:'独立创作者、研究者、生活方式设计者', quote:'采菊东篱下，悠然见南山。'},
+  simaqian: {name:'司马迁', title:'西汉 · 太史公 ｜ 忍辱求真的记录者', color:'#8a6fa3', img:'avatars/simaqian.svg', tags:['坚韧','求真','沉得住气','长期主义'],
+    portrait:'你相信时间会站在真实这一边。为了一个长远的目标，你能忍受枯燥、误解和暂时的沉默。你习惯把经历写成注脚，把委屈消化成作品，只是常常忘了心疼自己。',
+    strength:'为长期目标忍受枯燥与委屈', weak:'自我要求过高、容易内耗', role:'研究者、写作者、复盘与档案者', quote:'究天人之际，通古今之变。'},
+  wangxizhi: {name:'王羲之', title:'东晋 · 书圣 ｜ 把一件事做到极致的人', color:'#6a708c', img:'avatars/wangxizhi.svg', tags:['专注','审美','细节','匠气'],
+    portrait:'你对「差不多」天然不满。一笔、一稿、一个细节，只要没到你心里的样子，就还能再改。你未必声量最大，但出手的东西自带分寸与质感。',
+    strength:'把重复劳动磨出手感与审美', weak:'容易陷在细节里延误进度', role:'设计师、手艺人、品质把关者', quote:'飘若浮云，矫若惊龙。'},
+  mulan: {name:'花木兰', title:'北魏 · 巾帼英雄 ｜ 自己定义规则的勇者', color:'#b06a7a', img:'avatars/mulan.svg', tags:['勇敢','独立','担当','破界'],
+    portrait:'你不太接受「本来就该这样」。当没人看好、没人带头时，你反而愿意先站出来。你习惯把担心留给自己，把结果交给大家——也要学会让别人替你扛一段。',
+    strength:'在质疑声中照样上场并把事做完', weak:'硬扛成瘾、不擅长求助', role:'开拓者、变革者、孤胆英雄', quote:'谁说女子不如男。'}
+};
+
+const ORDER = ['libai','sushi','zhuge','caocao','taoyuan','simaqian','wangxizhi','mulan'];
+const QS = [
+  {t:'周末突然多出一整天完全自由的时间，你会——', tag:'性情', os:[
+    ['约朋友登高小聚，兴之所至','libai',3,'sushi',1],
+    ['泡一壶茶，把家里收拾得清清爽爽','taoyuan',3,'wangxizhi',1],
+    ['列出清单，把惦记很久的事推进掉','simaqian',3,'zhuge',1],
+    ['说走就走，去一个从没去过的地方','mulan',3,'libai',1]]},
+  {t:'面对一个看起来很难、回报也很大的机会，你首先想到——', tag:'取舍', os:[
+    ['风险可控吗？先把最坏情况算一遍','zhuge',3,'caocao',1],
+    ['不试试怎么知道自己不行','mulan',3,'libai',1],
+    ['时机到了，很多事会自然发生','sushi',3,'taoyuan',1],
+    ['胜算几何？值不值得押这一把','caocao',3,'zhuge',1]]},
+  {t:'朋友聚会时，你更常扮演的角色是——', tag:'相处', os:[
+    ['抛出新点子，把气氛一下点燃','libai',3,'caocao',1],
+    ['认真听，偶尔一句点到要害','zhuge',3,'simaqian',1],
+    ['张罗安排，让每个人都舒服','sushi',3,'mulan',1],
+    ['坐在角落，只和真正投缘的人聊','taoyuan',3,'wangxizhi',1]]},
+  {t:'如果可以拥有一种古代本事，你选——', tag:'向往', os:[
+    ['一剑一酒，诗成惊四座','libai',3,'mulan',1],
+    ['羽扇纶巾，未卜先知','zhuge',3,'caocao',1],
+    ['妙笔入神，一笔写尽风骨','wangxizhi',3,'libai',1],
+    ['读万卷书，写一部传世的信史','simaqian',3,'taoyuan',1]]},
+  {t:'一件重要的事搞砸了，你的第一反应是——', tag:'逆境', os:[
+    ['先笑一笑，天塌不下来','sushi',3,'libai',1],
+    ['复盘每个环节，找到真正的根因','zhuge',3,'simaqian',1],
+    ['先沉默扛住，用后续结果弥补','mulan',3,'caocao',1],
+    ['退一步，想想是不是一开始就不该做','taoyuan',3,'sushi',1]]},
+  {t:'你理想的工作状态是——', tag:'事业', os:[
+    ['有明确目标和战场，赢一把大的','caocao',3,'zhuge',1],
+    ['自由安排，灵感来了就开工','libai',3,'wangxizhi',1],
+    ['安静专注，把手艺磨到极致','wangxizhi',3,'simaqian',1],
+    ['做有意义的事，帮到具体的人','mulan',3,'sushi',1]]},
+  {t:'被别人误会时，你通常——', tag:'冲突', os:[
+    ['懒得解释，时间自会证明','taoyuan',3,'sushi',1],
+    ['当面讲清楚，快刀斩乱麻','caocao',3,'mulan',1],
+    ['用事实和证据一条条回应','simaqian',3,'zhuge',1],
+    ['先想自己有没有道理，再笑着化解','sushi',3,'libai',1]]},
+  {t:'面对一条你觉得不合理的规则，你会——', tag:'立场', os:[
+    ['表面配合，心里保留自己的判断','zhuge',3,'simaqian',1],
+    ['直接质疑，甚至带头把它改掉','mulan',3,'caocao',1],
+    ['懒得纠缠，走自己的路就是了','taoyuan',3,'libai',1],
+    ['找折中方案，让各方都能接受','sushi',3,'zhuge',1]]},
+  {t:'下面哪句话最让你心头一热？', tag:'信念', os:[
+    ['天生我材必有用','libai',3,'mulan',1],
+    ['非淡泊无以明志','zhuge',3,'taoyuan',1],
+    ['也无风雨也无晴','sushi',3,'simaqian',1],
+    ['虽千万人吾往矣','mulan',3,'caocao',1]]},
+  {t:'你的书房或收藏夹里，最可能堆满——', tag:'日常', os:[
+    ['诗集与画册','libai',3,'wangxizhi',1],
+    ['历史与人物传记','simaqian',3,'zhuge',1],
+    ['工具书、笔记与样本','wangxizhi',3,'zhuge',1],
+    ['游记、地图与路线攻略','mulan',3,'taoyuan',1]]},
+  {t:'一段关系里，你最看重的是——', tag:'情感', os:[
+    ['彼此真诚，不给对方添负担','taoyuan',3,'sushi',1],
+    ['能一起疯、一起做不着边际的梦','libai',3,'mulan',1],
+    ['靠谱，答应的事一定做到','zhuge',3,'simaqian',1],
+    ['互相成就，各自变得更强','caocao',3,'wangxizhi',1]]},
+  {t:'如果要给后人留一句话，你会写——', tag:'终章', os:[
+    ['我来过，我热烈地活过。','libai',3,'mulan',1],
+    ['该做的事，我都做完了。','zhuge',3,'simaqian',1],
+    ['人间值得，慢慢走。','sushi',3,'taoyuan',1],
+    ['我写下了真实，没有妥协。','simaqian',3,'wangxizhi',1]]}
+];
+
+const CN_NUM=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
+let idx=0;
+const answers=new Array(QS.length).fill(null);
+
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});}
+
+function renderQ(){
+  const q=QS[idx];
+  $('qNum').textContent=String(idx+1).padStart(2,'0');
+  $('progressFill').style.width=(idx/QS.length*100)+'%';
+  $('qIndex').textContent=`第${CN_NUM[idx]}问 · ${q.tag}`;
+  $('qText').textContent=q.t;
+  const box=$('options');box.innerHTML='';
+  q.os.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='option';
+    b.innerHTML=`<span class="letter">${'ABCD'[i]}</span><span>${o[0]}</span>`;
+    b.onclick=()=>choose(i);box.appendChild(b);
+  });
+  $('backBtn').style.visibility=idx===0?'hidden':'visible';
+}
+
+function choose(i){
+  answers[idx]=i;
+  if(idx<QS.length-1){idx++;renderQ();}
+  else finish();
+}
+function back(){if(idx>0){idx--;renderQ();}}
+
+function tally(){
+  const s={};ORDER.forEach(k=>s[k]=0);
+  answers.forEach((a,i)=>{const o=QS[i].os[a];if(!o)return;s[o[1]]+=o[2];s[o[3]]+=o[4];});
+  return ORDER.map(k=>[k,s[k]]).sort((a,b)=>b[1]-a[1]);
+}
+
+function finish(){
+  const sorted=tally();
+  const total=sorted.reduce((n,x)=>n+x[1],0);
+  const top=sorted[0],second=sorted[1],third=sorted[2];
+  const a=ARCH[top[0]],b=ARCH[second[0]],c=ARCH[third[0]];
+  const match=Math.min(97,Math.max(76,Math.round(78+(top[1]-second[1])/total*90)));
+  const pct=v=>Math.round(v/total*100);
+
+  $('heroName').textContent=a.name;
+  $('heroAvatar').src=a.img;
+  $('heroAvatar').alt=a.name+'的卡通形象';
+  $('heroTitle').textContent=a.title;
+  $('matchNum').textContent=match;
+  $('tags').innerHTML=a.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  $('portrait').innerHTML=`${a.portrait}<br><br>你的气质里还带着几分${b.name}的影子：${b.tags.slice(0,2).join('、')}。当「${a.tags[0]}」遇上「${b.tags[0]}」，你既${a.tags[1]}，也不失${b.tags[1]}——这就是你最独特的组合。`;
+  $('micro').innerHTML=[
+    ['最擅长',a.strength],['需留意',a.weak],['适合角色',a.role],
+    ['隐藏特质',`${c.name}式的${c.tags[0]}`]
+  ].map(r=>`<div class="micro-row"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('');
+  $('quote').textContent='「'+a.quote+'」';
+  $('radar').innerHTML=radarSVG(sorted);
+  $('altList').innerHTML='<div style="font-size:12px;color:#9a9184;letter-spacing:.12em;margin-bottom:10px">气质分布</div>'+
+    sorted.slice(0,4).map(x=>`<div class="alt-row"><img class="mini-avatar" src="${ARCH[x[0]].img}" alt=""><span class="nm">${ARCH[x[0]].name}</span><span class="alt-bar"><i style="width:${pct(x[1])*2.6}%;background:${ARCH[x[0]].color}"></i></span><span class="pc">${pct(x[1])}%</span></div>`).join('');
+
+  window._result={a,b,c,match,sorted,pct,portrait:$('portrait').innerText};
+  show('result');
+}
+
+function radarSVG(sorted){
+  const map={};sorted.forEach(x=>map[x[0]]=x[1]);
+  const vals=ORDER.map(k=>map[k]);
+  const max=Math.max(...vals);
+  const cx=185,cy=180,R=125,N=8;
+  const pt=(i,r)=>{const ang=-Math.PI/2+i*2*Math.PI/N;return [cx+Math.cos(ang)*r,cy+Math.sin(ang)*r];};
+  let g='';
+  [0.25,0.5,0.75,1].forEach(f=>{
+    g+=`<polygon points="${ORDER.map((_,i)=>pt(i,R*f).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#e3dac8" stroke-width="1"/>`;
+  });
+  ORDER.forEach((k,i)=>{const p=pt(i,R);g+=`<line x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="#e3dac8" stroke-width="1"/>`;});
+  const data=ORDER.map((k,i)=>pt(i,R*Math.max(.16,map[k]/max)).map(v=>v.toFixed(1)).join(',')).join(' ');
+  g+=`<polygon points="${data}" fill="rgba(164,64,47,.16)" stroke="#a4402f" stroke-width="2" stroke-linejoin="round"/>`;
+  ORDER.forEach((k,i)=>{const p=pt(i,R*Math.max(.16,map[k]/max));g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2" fill="${ARCH[k].color}" stroke="#fffdf7" stroke-width="1.5"/>`;});
+  ORDER.forEach((k,i)=>{
+    const p=pt(i,R+25);
+    const anchor=Math.cos(-Math.PI/2+i*2*Math.PI/N)>0.25?'start':(Math.cos(-Math.PI/2+i*2*Math.PI/N)<-0.25?'end':'middle');
+    g+=`<text x="${p[0].toFixed(1)}" y="${(p[1]+4).toFixed(1)}" text-anchor="${anchor}" font-size="13" fill="#6b655c" font-family="serif">${ARCH[k].name}</text>`;
+  });
+  return `<svg viewBox="0 0 370 365" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+}
+
+function wrap(ctx,text,x,y,maxW,lineH,maxLines){
+  let line='',n=0;
+  for(const ch of text){
+    if(ch==='\n'){ctx.fillText(line,x,y);y+=lineH;line='';n++;if(n>=maxLines)return y;continue;}
+    if(ctx.measureText(line+ch).width>maxW){ctx.fillText(line,x,y);y+=lineH;line=ch;n++;if(n>=maxLines)return y;}
+    else line+=ch;
+  }
+  if(line){ctx.fillText(line,x,y);y+=lineH;}
+  return y;
+}
+
+async function saveCard(withAvatar=true){
+  const {a,b,c,match,sorted,pct}=window._result;
+  let avatar=null;
+  if(withAvatar){
+    avatar=new Image();
+    const loaded=new Promise(res=>{avatar.onload=res;avatar.onerror=res;});
+    avatar.src=a.img;
+    await Promise.race([loaded,new Promise(res=>setTimeout(res,2500))]);
+  }
+  const W=900,H=1380,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const x=cv.getContext('2d');
+  x.fillStyle='#f7f2e6';x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(176,139,79,.05)';
+  for(let i=0;i<1400;i++){x.fillRect(Math.random()*W,Math.random()*H,1.4,1.4);}
+  x.strokeStyle='#c9bba1';x.lineWidth=2;x.strokeRect(34,34,W-68,H-68);
+  x.strokeStyle='#ded2bb';x.lineWidth=1;x.strokeRect(44,44,W-88,H-88);
+  x.textAlign='center';
+  x.fillStyle='#a4402f';x.font='600 30px "Songti SC",serif';x.fillText('鉴',450,118);
+  x.fillStyle='#a8987c';x.font='17px "Songti SC",serif';x.fillText('古 人 灵 魂 鉴 定  ·  人 物 画 像',450,172);
+  // 卡通形象
+  if(avatar&&avatar.complete&&avatar.naturalWidth>0){
+    x.save();x.beginPath();x.arc(450,268,70,0,Math.PI*2);x.clip();
+    const side=Math.min(avatar.naturalWidth,avatar.naturalHeight);
+    x.drawImage(avatar,(avatar.naturalWidth-side)/2,(avatar.naturalHeight-side)/2,side,side,380,198,140,140);
+    x.restore();
+    x.beginPath();x.arc(450,268,70,0,Math.PI*2);x.strokeStyle='#d6c9b1';x.lineWidth=3;x.stroke();
+  }
+  x.fillStyle='#2b2926';x.font='600 88px "Songti SC",serif';x.fillText(a.name,450,382);
+  x.fillStyle='#7a7065';x.font='20px "Songti SC",serif';x.fillText(a.title.split('｜')[1]||a.title,450,422);
+  // 契合度圆环
+  x.beginPath();x.arc(450,535,66,0,Math.PI*2);x.strokeStyle='#e5dac5';x.lineWidth=10;x.stroke();
+  x.beginPath();x.arc(450,535,66,-Math.PI/2,-Math.PI/2+Math.PI*2*match/100);x.strokeStyle='#a4402f';x.lineCap='round';x.stroke();
+  x.fillStyle='#a4402f';x.font='600 50px "Songti SC",serif';x.fillText(match+'%',450,527);
+  x.fillStyle='#8b7f6f';x.font='16px "Songti SC",serif';x.fillText('灵魂契合度',450,558);
+  // 标签
+  x.font='17px "Songti SC",serif';
+  const tw=a.tags.map(t=>x.measureText(t).width+34);
+  let sx=450-tw.reduce((p,v)=>p+v,0)/2;
+  a.tags.forEach((t,i)=>{
+    x.fillStyle='#efe6d4';x.beginPath();
+    if(x.roundRect){x.roundRect(sx,605,tw[i],38,19);}
+    else{x.moveTo(sx+19,605);x.arcTo(sx+tw[i],605,sx+tw[i],643,19);x.arcTo(sx+tw[i],643,sx,643,19);x.arcTo(sx,643,sx,605,19);x.arcTo(sx,605,sx+tw[i],605,19);x.closePath();}
+    x.fill();
+    x.fillStyle='#7a6446';x.fillText(t,sx+tw[i]/2,631);sx+=tw[i]+8;
+  });
+  // 画像正文
+  x.textAlign='left';x.fillStyle='#8d806d';x.font='16px "Songti SC",serif';x.fillText('人 物 画 像',86,700);
+  x.strokeStyle='#ddd0b8';x.beginPath();x.moveTo(86,714);x.lineTo(814,714);x.stroke();
+  x.fillStyle='#4a453e';x.font='21px "Songti SC",serif';
+  let y=755;
+  y=wrap(x,a.portrait,86,y,728,38,5)+6;
+  y=wrap(x,`你身上还有${b.name}式的${b.tags[0]}，以及${c.name}式的${c.tags[0]}。`,86,y,728,38,3);
+  // 气质条
+  x.fillStyle='#8d806d';x.font='16px "Songti SC",serif';x.fillText('气 质 分 布',86,1105);
+  x.strokeStyle='#ddd0b8';x.beginPath();x.moveTo(86,1119);x.lineTo(814,1119);x.stroke();
+  sorted.slice(0,4).forEach((s,i)=>{
+    const yy=1155+i*40;
+    x.fillStyle='#4a453e';x.font='18px "Songti SC",serif';x.textAlign='left';x.fillText(ARCH[s[0]].name,86,yy);
+    x.fillStyle='#e9dfcd';x.fillRect(170,yy-15,540,13);
+    x.fillStyle=ARCH[s[0]].color;x.fillRect(170,yy-15,540*pct(s[1])/38,13);
+    x.fillStyle='#8b7f6f';x.textAlign='right';x.font='16px "Songti SC",serif';x.fillText(pct(s[1])+'%',814,yy);
+  });
+  x.textAlign='center';x.fillStyle='#8d806d';x.font='20px "Songti SC",serif';x.fillText('「'+a.quote+'」',450,1330);
+  const link=document.createElement('a');link.download=`古人画像-${a.name}.png`;
+  try{link.href=cv.toDataURL('image/png');}
+  catch(e){if(withAvatar){alert('本地打开时图片限制导出，已改用无头像版本');return saveCard(false);}alert('导出失败');return;}
+  link.click();
+}
+
+function copyText(){
+  const {a,b,match,portrait}=window._result;
+  const text=`【古人灵魂鉴定】\n我最像：${a.name} · ${a.title.split('｜')[1].trim()}\n灵魂契合度：${match}%\n关键词：${a.tags.join(' / ')}\n\n${portrait}\n\n另有${b.name}式的${b.tags[0]}藏在性格里。\n「${a.quote}」`;
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>alert('分享文案已复制'));}
+  else{
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');alert('分享文案已复制');}catch(e){alert('复制失败，请手动选择文本');}
+    ta.remove();
+  }
+}
+
+$('startBtn').onclick=()=>{idx=0;answers.fill(null);renderQ();show('quiz');};
+$('backBtn').onclick=back;
+$('restartBtn').onclick=()=>{idx=0;answers.fill(null);renderQ();show('quiz');};
+$('saveBtn').onclick=()=>saveCard().catch(()=>alert('画像卡片导出失败'));
+$('copyBtn').onclick=copyText;
+$('cast').innerHTML=ORDER.map(k=>`<div class="cast-item"><img src="${ARCH[k].img}" alt="${ARCH[k].name}"><span>${ARCH[k].name}</span></div>`).join('');
+document.addEventListener('keydown',e=>{
+  if(!$('quiz').classList.contains('active'))return;
+  const k=e.key.toUpperCase();
+  if(['A','B','C','D'].includes(k))choose('ABCD'.indexOf(k));
+  if(e.key==='Backspace')back();
+});
+</script>
+</body>
+</html>
