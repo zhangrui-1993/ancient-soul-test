@@ -20,3 +20,4 @@
 3. 访问 `https://<用户名>.github.io/ancient-soul-test/`
 
 头像存放在 `avatars/`，采用内嵌 JPEG 的 SVG 格式，因此整个站点全部是纯文本文件。
+# ancient-soul-test
