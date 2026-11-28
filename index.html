@@ -40,7 +40,6 @@
     .choice.selected{border-color:var(--accent);background:rgba(123,104,200,.1);color:var(--primary);box-shadow:0 0 0 3px rgba(123,104,200,.08)}
     .choice .letter{width:22px;flex:0 0 22px;color:var(--accent);font-size:18px;font-weight:900;text-align:center}
     .choice strong{font-size:15px;display:block;line-height:1.5}
-    .choice small{display:block;color:#8D86AE;margin-top:4px;font-size:12px;line-height:1.45}
     .nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
     .q-header{border-radius:20px;padding:16px 20px;margin-bottom:20px}
     .q-meta{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;margin-bottom:10px}
@@ -49,7 +48,7 @@
     .q-pct{font-size:13px;font-weight:800;color:var(--accent)}
     .progress-track{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
     .progress-bar{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--primary));border-radius:99px;transition:width .38s ease}
-    .q-body{border-radius:24px;padding:28px 24px;margin-bottom:18px;min-height:560px}
+    .q-body{border-radius:24px;padding:28px 24px;margin-bottom:18px;min-height:510px}
     .q-text{font-size:21px;font-weight:900;line-height:1.45;margin:10px 0 22px}
     .q-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px}
     .nav-btn{padding:12px 17px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.86);cursor:pointer;font-size:14px;color:#746C9A}
@@ -99,7 +98,7 @@
     .access-error{min-height:22px;margin:10px 0 0!important;color:#EF4444!important;font-size:13px;opacity:0}
     .access-error.show{opacity:1}
     @media(min-width:640px){.three{grid-template-columns:repeat(3,1fr)}.share-actions{grid-template-columns:repeat(2,1fr)}.intro-actions{grid-template-columns:1fr 1fr}}
-    @media(max-width:480px){.match-pct{font-size:44px}.shell{padding:12px 12px 40px}.card,.q-body{padding:22px 17px}.q-body{min-height:610px}.q-header{padding:15px 16px}.q-meta{gap:7px}.q-text{font-size:19px}.choice{padding:15px 13px}.nav-btn{padding:11px 12px}.auto-hint{font-size:11px}.report-section{padding:23px 18px}.result-name{font-size:32px}.person-title{font-size:15px}.quote,.bio{font-size:17px}}
+    @media(max-width:480px){.match-pct{font-size:44px}.shell{padding:12px 12px 40px}.card,.q-body{padding:22px 17px}.q-body{min-height:540px}.q-header{padding:15px 16px}.q-meta{gap:7px}.q-text{font-size:19px}.choice{padding:15px 13px}.nav-btn{padding:11px 12px}.auto-hint{font-size:11px}.report-section{padding:23px 18px}.result-name{font-size:32px}.person-title{font-size:15px}.quote,.bio{font-size:17px}}
     .pref-options{display:grid;gap:12px;margin:6px 0 18px}
     .pref-opt{width:100%;border:2px solid #E2DCF5;border-radius:18px;background:var(--soft);padding:16px 18px;text-align:left;cursor:pointer;display:block;transition:.16s all}
     .pref-opt b{display:block;font-size:16px;color:var(--ink);margin-bottom:5px}
@@ -132,12 +131,12 @@
       <div class="hero-sub">不考知识 · 只照见性情</div>
       <p class="lead">从秦汉到唐宋，找出与你性情最相近的那一位。</p>
       <div class="stats">
-        <span class="stat"><b>古代群像</b>四十八位风云人物</span>
-        <span class="stat"><b>男女皆有</b>十二位女性人物</span>
+        <span class="stat"><b>古代群像</b>历代风云人物</span>
+        <span class="stat"><b>男女皆有</b>巾帼与名士</span>
         <span class="stat"><b>多维分析</b>八维能力建模</span>
         <span class="stat"><b>快速完成</b>即时出档案</span>
       </div>
-      <div class="info-box"><b>测试说明</b><br>这里没有标准答案，也不考历史知识。请凭第一直觉，选择最接近真实自己的反应——你选的不是对错，是你的性情。</div>
+      <div class="info-box"><b>测试说明</b><br>请凭第一直觉，选择最接近真实自己的反应</div>
       <div class="intro-actions"><button class="btn primary" id="startBtn">开始照见</button><button class="btn ghost" id="browseBtn">看看如何匹配</button></div>
     </section>
 
@@ -146,11 +145,11 @@
       <div class="intro-motto">古今灵魂对照实验</div>
       <h1 class="hero-title">先选一面<em>镜子</em></h1>
       <div class="hero-sub">希望优先照见哪一类人物</div>
-      <p class="lead">这只是参照偏好，题目依然只照见性情。<br>选「不限」，四十八位人物同池匹配。</p>
+      <p class="lead">这只是参照偏好，题目依然只照见性情。</p>
       <div class="pref-options" id="prefOptions">
-        <button class="pref-opt" data-gender="female" type="button"><b>女性人物优先</b><small>十二位才女、女将与掌舵者</small></button>
-        <button class="pref-opt" data-gender="male" type="button"><b>男性人物优先</b><small>三十六位帝王、文士与将相</small></button>
-        <button class="pref-opt" data-gender="any" type="button"><b>不限 · 全量匹配</b><small>四十八位同池，只按性情相近</small></button>
+        <button class="pref-opt" data-gender="female" type="button"><b>女性人物优先</b><small>才女、女将与掌舵者</small></button>
+        <button class="pref-opt" data-gender="male" type="button"><b>男性人物优先</b><small>帝王、文士与将相</small></button>
+        <button class="pref-opt" data-gender="any" type="button"><b>不限 · 全量匹配</b><small>只按性情相近</small></button>
       </div>
       <div class="intro-actions"><button class="btn ghost" id="prefBack">返回首页</button></div>
     </section>
@@ -194,8 +193,6 @@
       <section class="report-section"><div class="section-title">06 · 你的三句人物台词</div><div class="three" id="lines"></div></section>
       <div class="share-actions">
         <button class="btn primary" id="exportBtn">导出 PNG 结果图</button>
-        <button class="btn ghost" id="shareBtn">分享给好友</button>
-        <button class="btn ghost" id="copyBtn">复制分享文案</button>
         <button class="btn ghost" id="restartBtn">重新测试</button>
       </div>
       <p class="micro">本测试用于趣味性自我探索，不构成心理测评或历史评价。</p>
@@ -351,7 +348,7 @@ function renderQ(lock) {
   $("#progressPct").textContent = pct + "%";
   $("#chapterName").textContent = "第" + CN_NUM[idx] + "问 · " + q.tag;
   $("#questionText").textContent = q.t;
-  $("#answerList").innerHTML = q.os.map((o, i) => `<button class="choice answer ${answers[idx] === i ? "selected" : ""}" data-i="${i}"><span class="letter">${"ABCD"[i]}</span><span><strong>${o[0]}</strong><small>更接近这一面的你</small></span></button>`).join("");
+  $("#answerList").innerHTML = q.os.map((o, i) => `<button class="choice answer ${answers[idx] === i ? "selected" : ""}" data-i="${i}"><span class="letter">${"ABCD"[i]}</span><span><strong>${o[0]}</strong></span></button>`).join("");
   $("#prevBtn").disabled = idx === 0;
   $("#nextBtn").disabled = answers[idx] === null;
   $("#nextBtn").textContent = idx === total - 1 ? "生成档案" : "下一题";
@@ -649,24 +646,7 @@ $("#exportBtn").onclick = async () => {
   } catch (e) { console.error(e); announce("图片生成失败，请刷新后重试"); }
   finally { button.disabled = false; refreshExportLabel(); }
 };
-$("#shareBtn").onclick = async () => {
-  if (!resultData) { announce("请先完成测试"); return; }
-  const button = $("#shareBtn"); button.disabled = true; button.textContent = "正在生成…";
-  try {
-    const exp = await ensureExport();
-    if (await trySystemShare(exp.file)) return;
-    openSaveModal("share");
-  } catch (e) { console.error(e); announce("图片生成失败，请刷新后重试"); }
-  finally { button.disabled = false; button.textContent = "分享给好友"; }
-};
 refreshExportLabel(); window.addEventListener("resize", refreshExportLabel);
-$("#copyBtn").onclick = () => {
-  if (!resultData) { announce("请先完成测试"); return; }
-  const { a, b, match } = resultData;
-  const text = "【如果生在古代你是哪位名人】\n我最像：" + a.name + " · " + a.title.split("｜")[1].trim() + "\n灵魂契合度：" + match + "%\n关键词：" + a.tags.join(" / ") + "\n\n" + a.portrait + "\n\n另有" + b.name + "式的" + b.tags[0] + "藏在性格里。\n「" + a.quote + "」";
-  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(() => announce("分享文案已复制")).catch(() => announce("复制失败，请手动选择文本")); }
-  else { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); announce("分享文案已复制"); } catch (e) { announce("复制失败，请手动选择文本"); } ta.remove(); }
-};
 $("#restartBtn").onclick = () => {
   clearTimeout(advanceTimer);
   idx = 0; answers.fill(null); resultData = null; releaseExport(); genderPref = "any";
