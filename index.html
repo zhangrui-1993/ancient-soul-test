@@ -30,7 +30,6 @@
     .eyebrow{font-size:13px;color:var(--primary);font-weight:800;letter-spacing:.08em;margin-bottom:8px}
     .hint{font-size:13px;color:var(--muted);line-height:1.7}
     .btn{border:none;border-radius:16px;padding:15px 20px;cursor:pointer;font-weight:800;transition:.15s transform,.15s box-shadow,.15s background}
-    .btn:hover{transform:translateY(-2px)}
     .btn:focus-visible,.choice:focus-visible,.nav-btn:focus-visible{outline:3px solid rgba(123,104,200,.22);outline-offset:3px}
     .btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
     .primary{width:100%;background:linear-gradient(135deg,var(--accent),var(--primary));color:#fff;box-shadow:0 8px 24px rgba(107,93,184,.35);font-size:17px;letter-spacing:1px}
@@ -38,7 +37,6 @@
     .intro-actions{display:grid;gap:10px}
     .choices{display:flex;flex-direction:column;gap:12px;margin-top:20px}
     .choice{width:100%;border:2px solid #E2DCF5;border-radius:16px;background:var(--soft);padding:16px 18px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;transition:.16s all}
-    .choice:hover{border-color:var(--accent);background:rgba(123,104,200,.06);transform:translateX(3px)}
     .choice.selected{border-color:var(--accent);background:rgba(123,104,200,.1);color:var(--primary);box-shadow:0 0 0 3px rgba(123,104,200,.08)}
     .choice .letter{width:22px;flex:0 0 22px;color:var(--accent);font-size:18px;font-weight:900;text-align:center}
     .choice strong{font-size:15px;display:block;line-height:1.5}
@@ -100,8 +98,17 @@
     .access-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(123,104,200,.15)}
     .access-error{min-height:22px;margin:10px 0 0!important;color:#EF4444!important;font-size:13px;opacity:0}
     .access-error.show{opacity:1}
-    @media(min-width:640px){.three{grid-template-columns:repeat(3,1fr)}.share-actions{grid-template-columns:repeat(3,1fr)}.intro-actions{grid-template-columns:1fr 1fr}}
+    @media(min-width:640px){.three{grid-template-columns:repeat(3,1fr)}.share-actions{grid-template-columns:repeat(2,1fr)}.intro-actions{grid-template-columns:1fr 1fr}}
     @media(max-width:480px){.shell{padding:12px 12px 40px}.card,.q-body{padding:22px 17px}.q-body{min-height:610px}.q-header{padding:15px 16px}.q-meta{gap:7px}.q-text{font-size:19px}.choice{padding:15px 13px}.nav-btn{padding:11px 12px}.auto-hint{font-size:11px}.report-section{padding:23px 18px}.result-name{font-size:32px}.person-title{font-size:15px}.quote,.bio{font-size:17px}}
+    .pref-options{display:grid;gap:12px;margin:6px 0 18px}
+    .pref-opt{width:100%;border:2px solid #E2DCF5;border-radius:18px;background:var(--soft);padding:16px 18px;text-align:left;cursor:pointer;display:block;transition:.16s all}
+    .pref-opt b{display:block;font-size:16px;color:var(--ink);margin-bottom:5px}
+    .pref-opt small{display:block;color:#8D86AE;font-size:13px;line-height:1.5}
+    .save-actions{display:grid;gap:10px;margin-top:14px}
+    .save-actions .btn{display:block;text-align:center;text-decoration:none}
+    .choice{touch-action:manipulation}
+    @media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px)}.choice:hover{border-color:var(--accent);background:rgba(123,104,200,.06);transform:translateX(3px)}.pref-opt:hover{border-color:var(--accent);background:rgba(123,104,200,.06);transform:translateY(-2px)}}
+    @media(min-width:640px){.save-actions{grid-template-columns:1fr 1fr}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -111,7 +118,7 @@
       <div class="intro-seal">鉴</div>
       <div class="hero-sub">如果生在古代你是哪位名人</div>
       <h1>访问验证</h1>
-      <p>这是一份有权限的人物档案测试，请输入四位访问码解锁。<br>答案揭晓前，人物不会露面。</p>
+      <p>这是一份有权限的人物档案测试，请输入四位访问码解锁。</p>
       <input class="access-input" id="accessInput" type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="••••" aria-label="四位访问码">
       <button class="btn primary" id="unlockBtn">立即解锁</button>
       <p class="access-error" id="accessError" aria-live="polite">访问码错误，请重新输入</p>
@@ -123,7 +130,7 @@
       <div class="intro-motto">古今灵魂对照实验</div>
       <h1 class="hero-title">如果生在古代<br>你是哪位<em>名人</em>？</h1>
       <div class="hero-sub">不考知识 · 只照见性情</div>
-      <p class="lead">十六道题，不问诗词歌赋，不问朝代典故。<br>从秦汉到唐宋，找出与你性情最相近的那一位。</p>
+      <p class="lead">从秦汉到唐宋，找出与你性情最相近的那一位。</p>
       <div class="stats">
         <span class="stat"><b>古代群像</b>四十八位风云人物</span>
         <span class="stat"><b>男女皆有</b>十二位女性人物</span>
@@ -134,11 +141,25 @@
       <div class="intro-actions"><button class="btn primary" id="startBtn">开始照见</button><button class="btn ghost" id="browseBtn">看看如何匹配</button></div>
     </section>
 
+    <section class="card pref hidden" id="pref">
+      <div class="intro-seal">鉴</div>
+      <div class="intro-motto">古今灵魂对照实验</div>
+      <h1 class="hero-title">先选一面<em>镜子</em></h1>
+      <div class="hero-sub">希望优先照见哪一类人物</div>
+      <p class="lead">这只是参照偏好，题目依然只照见性情。<br>选「不限」，四十八位人物同池匹配。</p>
+      <div class="pref-options" id="prefOptions">
+        <button class="pref-opt" data-gender="female" type="button"><b>女性人物优先</b><small>十二位才女、女将与掌舵者</small></button>
+        <button class="pref-opt" data-gender="male" type="button"><b>男性人物优先</b><small>三十六位帝王、文士与将相</small></button>
+        <button class="pref-opt" data-gender="any" type="button"><b>不限 · 全量匹配</b><small>四十八位同池，只按性情相近</small></button>
+      </div>
+      <div class="intro-actions"><button class="btn ghost" id="prefBack">返回首页</button></div>
+    </section>
+
     <section class="q-header hidden" id="quizChrome">
       <div class="q-meta">
         <span class="q-cat" id="stageLabel">🌙 性情</span>
-        <span class="q-count" id="progressText">1 / 16</span>
-        <span class="q-pct" id="progressPct">6%</span>
+        <span class="q-count" id="progressText">1 / 24</span>
+        <span class="q-pct" id="progressPct">4%</span>
       </div>
       <div class="progress-track"><i class="progress-bar" id="progressBar"></i></div>
     </section>
@@ -149,14 +170,14 @@
       <div class="choices" id="answerList"></div>
       <div class="q-nav">
         <button class="nav-btn" id="prevBtn">上一题</button>
-        <div class="auto-hint" id="autoHint">选择后自动进入下一题</div>
+        <div class="auto-hint" id="autoHint">选择后自动进入下一题，也可点「下一题」</div>
         <button class="nav-btn" id="nextBtn" disabled>下一题</button>
       </div>
     </section>
 
     <section class="result hidden" id="result">
       <div class="top-card" id="reportHead">
-        <div class="top-sub">你的历史人物匹配结果</div>
+        <div class="top-sub" id="resultSub">你的历史人物匹配结果</div>
         <div class="result-avatar"><img id="resultAvatar" alt=""></div>
         <div class="match-pct" id="matchRate"></div>
         <h1 class="result-name" id="resultName"></h1>
@@ -172,7 +193,8 @@
       <section class="report-section"><div class="section-title">05 · 性格盲点与风险提醒</div><div class="three"><div class="note"><b>可能的盲点</b><span id="blindspot"></span></div><div class="note"><b>风险提醒</b><span id="risk"></span></div><div class="note"><b>给你的建议</b><span id="advice"></span></div></div></section>
       <section class="report-section"><div class="section-title">06 · 你的三句人物台词</div><div class="three" id="lines"></div></section>
       <div class="share-actions">
-        <button class="btn primary" id="exportBtn">保存到手机相册</button>
+        <button class="btn primary" id="exportBtn">保存结果图到手机</button>
+        <button class="btn ghost" id="shareBtn">分享给好友</button>
         <button class="btn ghost" id="copyBtn">复制分享文案</button>
         <button class="btn ghost" id="restartBtn">重新测试</button>
       </div>
@@ -181,16 +203,20 @@
   </main>
   <div class="save-modal hidden" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
     <div class="save-panel">
-      <div class="save-panel-head"><h2 id="saveModalTitle">长按保存到手机相册</h2><button class="save-close" id="saveModalClose" type="button" aria-label="关闭">×</button></div>
-      <p class="save-tip">当前浏览器不支持直接调起系统相册。请长按下方完整结果图，选择“存储到照片/保存到相册”。</p>
+      <div class="save-panel-head"><h2 id="saveModalTitle">保存完整结果图</h2><button class="save-close" id="saveModalClose" type="button" aria-label="关闭">×</button></div>
+      <p class="save-tip" id="saveTip">长按下方图片保存到相册，或点下面的按钮直接保存。</p>
       <img class="save-preview" id="savePreview" alt="历史人物测试完整结果图">
+      <div class="save-actions">
+        <a class="btn primary" id="saveDownload" href="#" download>保存到手机</a>
+        <button class="btn ghost" id="saveShare" type="button">分享给好友</button>
+      </div>
     </div>
   </div>
   <div class="toast" id="toast">图片已导出</div>
   <script>
 (() => {
 const ACCESS_CODE = "8888";
-const TAG_EMOJI = {"性情":"🌙","取舍":"⚖️","破局":"🚀","统帅":"🏛️","相处":"🤝","逆境":"🌊","冲突":"⚡","立场":"🧭","信念":"✨","日常":"🪴","情感":"💗","终章":"📜","挑战":"🎯","资源":"💎","耐心":"⏳","终局":"🔭"};
+const TAG_EMOJI = {"性情":"🌙","取舍":"⚖️","破局":"🚀","统帅":"🏛️","相处":"🤝","逆境":"🌊","冲突":"⚡","立场":"🧭","信念":"✨","日常":"🪴","情感":"💗","终章":"📜","挑战":"🎯","资源":"💎","耐心":"⏳","终局":"🔭","独处":"🕯️","后浪":"🌱","变数":"🌀","长跑":"🏔️","边界":"🧩","节奏":"🎼","异议":"🔍","回望":"🪞"};
 const COMMON_TEXT = {"决策":"在需要做决定时，你倾向于收束噪音、抓住主线。","洞察":"你相信真正的答案藏在表象背后的规律里。","开创":"旧答案无法解决问题时，你敢于另起一行。","格局":"你不只看眼前一步，而是把得失放进更长的时间轴。","表达":"你擅长让模糊的感受与想法获得清晰形状。","共情":"你能感知他人的处境，并把关系当成局面的一部分。","独立":"你有一套不轻易被外界带走的内在坐标。","担当":"越到关键时刻，你越愿意站出来承担。"};
 const DIM=['决策','洞察','开创','格局','表达','共情','独立','担当'];
 const ARCH={
@@ -244,7 +270,7 @@ const ARCH={
   xuXiaKe:{gender:'男',name:'徐霞客',title:'明 · 霞客先生 ｜ 用脚丈量山河的探险家',color:'#6f9a8a',img:'avatars/xuXiaKe.svg',tags:['探索','求真','自由','独立'],dims:[78,94,98,80,76,74,100,86],portrait:'你不满足于书本上的答案，非要亲自去看一眼才肯罢休。你愿意为一份真实的第一手资料，走上漫长而艰苦的路。你的自由不是逃避，而是对真实世界的好奇。',strength:'以亲身探索获得真实而深刻认知',weak:'过于独行，不擅长团队协作',role:'探索者、实地研究者、独立调查者',scenario:'当大家都引用同一个结论时，你会想亲自验证一下，哪怕要跑很远的路、花很多时间。',blind:'重实践轻协作，容易单打独斗',advice:'把你的发现分享出来，让更多人受益。',quote:'达人所之未达，探人所之未知。',quotes:['路，要自己走过才算数。','我想亲眼看看。','真相，在路上。']},
 };
 const ORDER=Object.keys(ARCH);
-const CN_NUM=['一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六'];
+const CN_NUM=['一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','二十一','二十二','二十三','二十四'];
 const QS=[
  {t:'周末突然多出一整天完全自由的时间，你会——',tag:'性情',os:[['约上三五好友登高小聚，兴之所至','libai',3,'zhuangzi',1,'xieDaoYun',1],['泡一壶茶，把日子安排得清清爽爽','taoyuan',3,'laozi',1,'wangxizhi',1],['列出清单，把惦记很久的事推进掉','zhuge',3,'direnjie',1,'simaguang',1],['找机会把一件想做的大事正式启动','caocao',3,'wuzetian',1,'yingzheng',1]]},
  {t:'面对一个很难、回报也很大的机会，你首先想到——',tag:'取舍',os:[['先掂量它对身边人的意义，再决定要不要投入','caiWenji',3,'liqingzhao',1,'xieDaoYun',1],['把最坏情况算清楚，再决定下不下场','simaguang',3,'banZhao',1,'simaqian',1],['想清楚再动手，动手就要做到极致','wangxizhi',3,'simaqian',1,'banZhao',1],['不试试怎么知道，先上场再说','mulan',3,'qinLiangyu',1,'guanyu',1]]},
@@ -262,14 +288,22 @@ const QS=[
  {t:'突然得到一大笔可自由支配的资源，你会——',tag:'资源',os:[['先做一件真正喜欢的事','taoyuan',3,'laozi',1,'wangxizhi',1],['先建一套长期能用的系统','simaguang',3,'banZhao',1,'simaqian',1],['把资源投到最值得打磨的作品上','wanganshi',3,'fuHao',1,'wuzetian',1],['立刻开来一场硬仗的启动会','caocao',3,'wuzetian',1,'yingzheng',1]]},
  {t:'一段漫长、看不到反馈的等待期，你会——',tag:'耐心',os:[['一边等待，一边悄悄准备翻盘','wuzetian',3,'caocao',1,'wanganshi',1],['宁可痛痛快快输，也不熬着','xiangyu',3,'guanyu',1,'wentianxiang',1],['把秩序先立起来，等风来','yingzheng',3,'caocao',1,'sunwu',1],['把合适的人聚到合适的位置，一起熬过去','lishimin',3,'zhenghe',1,'wanganshi',1]]},
  {t:'你最希望别人怎样记住你？',tag:'终局',os:[['一个能算无遗策的人','sunwu',3,'simayi',1,'hanxin',1],['一个把一件事做到极致的人','qijiguang',3,'yuefei',1,'guanyu',1],['一个为信念走到底的人','wentianxiang',3,'yuefei',1,'wangyangming',1],['一个把责任扛到底的人','qinLiangyu',3,'yuefei',1,'mulan',1]]},
+ {t:'深夜独处、没人打扰的时候，脑子里最常盘旋的是——',tag:'独处',os:[['把心里那些没说出口的起伏，慢慢写成字句','liqingzhao',3,'xieDaoYun',1,'caiWenji',1],['让念头自由飘到很远的地方，不太管它落不落地','zhuangzi',3,'libai',1,'xieDaoYun',1],['把一件长线的事，安安静静再往前推一点','banZhao',3,'simaqian',1,'direnjie',1],['顺手把明天的步骤列清楚，心里才踏实','simaguang',3,'simaqian',1,'direnjie',1]]},
+ {t:'团队里来了一个明显更出色的新人，你会——',tag:'后浪',os:[['真心替他高兴，顺手把机会让出去一点','ouyangxiu',3,'kongzi',1,'sushi',1],['先想清楚他最适合哪个位置，再把人放进去','lishimin',3,'zhenghe',1,'wanganshi',1],['不动声色，先沉住气把局面看明白','simayi',3,'sunwu',1,'hanxin',1],['把标准再抬高一档，带所有人重新练一轮','qijiguang',3,'yuefei',1,'qinLiangyu',1]]},
+ {t:'计划被临时打乱，你的第一反应是——',tag:'变数',os:[['一句话点出重点，把讨论重新拎回主线','xieDaoYun',3,'liqingzhao',1,'liuRushi',1],['先不硬顶，顺着变化找一条更省力的走法','laozi',3,'taoyuan',1,'simaqian',1],['把变数算进计划，重新排好每一环','sunwu',3,'simayi',1,'hanxin',1],['自己先站到最前面，把人心稳住','fuHao',3,'wanganshi',1,'zhangqian',1]]},
+ {t:'一件要很久才看得到回报的事，你靠什么撑住？',tag:'长跑',os:[['心里认准了方向，就不必天天追问值不值','xuanzang',3,'zhangqian',1,'wangZhaojun',1],['按自己认的那套原则，一步步把日子安顿好','kongzi',3,'ouyangxiu',1,'dufu',1],['想清楚了就去做，做本身就是答案','wangyangming',3,'wentianxiang',1,'zhenghe',1],['把它当成一段要慢慢走完的远路，一路把人连起来','wenChengGongZhu',3,'wangZhaojun',1,'xianFuRen',1]]},
+ {t:'别人来求助，而你自己也正忙，你会——',tag:'边界',os:[['不忍心拒绝，先把别人的难处接过来','dufu',3,'kongzi',1,'ouyangxiu',1],['先弄清楚对方到底卡在哪，再决定帮多少','direnjie',3,'baozheng',1,'xianFuRen',1],['直说现在顾不上，不把话绕软','weizheng',3,'quyuan',1,'liuRushi',1],['可以接，但先把分工和期限讲明白','qinLiangyu',3,'yuefei',1,'qijiguang',1]]},
+ {t:'如果可以由你定做事的节奏，你更想要——',tag:'节奏',os:[['说走就走，答案要在路上自己找','xuXiaKe',3,'zhangqian',1,'xuanzang',1],['不赶进度，把每一处细节磨到顺眼','wangxizhi',3,'simaqian',1,'banZhao',1],['先把整套机制搭起来，再稳稳推进','wanganshi',3,'fuHao',1,'sunwu',1],['该等就沉住气，时机一到立刻改写节奏','wuzetian',3,'caocao',1,'yingzheng',1]]},
+ {t:'一个所有人都说好的决定，你隐约觉得不对，会——',tag:'异议',os:[['宁可清醒地站远一点，也不跟着附和','quyuan',3,'caiWenji',1,'weizheng',1],['不看谁说的，只看道理站不站得住','baozheng',3,'direnjie',1,'qijiguang',1],['不争辩，用自己的选择把答案摆出来','liuRushi',3,'xieDaoYun',1,'weizheng',1],['先听清各方顾虑，再给一个能长久稳住的方案','xianFuRen',3,'fanzhongyan',1,'wenChengGongZhu',1]]},
+ {t:'回望一段走过的路，最让你在意的其实是——',tag:'回望',os:[['有没有按自己认定的方式，痛快地活过','mulan',3,'qinLiangyu',1,'guanyu',1],['有没有守住那一点不能打折的东西','wentianxiang',3,'yuefei',1,'wangyangming',1],['有没有把这一路的曲折，好好地留下来','caiWenji',3,'liqingzhao',1,'xieDaoYun',1],['有没有把远方和身边，慢慢连成一处','wangZhaojun',3,'wenChengGongZhu',1,'yuefei',1]]},
 ];
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const intro = $("#intro"), questionSection = $("#question"), result = $("#result"), chrome = $("#quizChrome");
+const intro = $("#intro"), pref = $("#pref"), questionSection = $("#question"), result = $("#result"), chrome = $("#quizChrome");
 let idx = 0;
 const answers = new Array(QS.length).fill(null);
-let advanceTimer = null, resultData = null;
+let advanceTimer = null, resultData = null, genderPref = "any", choiceLockUntil = 0, lastExport = null;
 
 function announce(message, duration = 1800) {
   const toast = $("#toast");
@@ -299,13 +333,15 @@ try {
 const accessParam = new URLSearchParams(location.search).get("code");
 if (accessParam) { $("#accessInput").value = accessParam; setTimeout(unlock, 120); }
 
-function show(el) { [intro, questionSection, result].forEach(x => x.classList.add("hidden")); el.classList.remove("hidden"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function show(el) { [intro, pref, questionSection, result].forEach(x => x.classList.add("hidden")); el.classList.remove("hidden"); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function setChrome(on) { chrome.classList.toggle("hidden", !on); }
 function beginQuiz() { idx = 0; answers.fill(null); setChrome(true); show(questionSection); renderQ(); }
-$("#startBtn").onclick = beginQuiz;
+$("#startBtn").onclick = () => { setChrome(false); show(pref); };
+$$("#prefOptions .pref-opt").forEach(btn => btn.onclick = () => { genderPref = btn.dataset.gender; beginQuiz(); });
+$("#prefBack").onclick = () => { setChrome(false); show(intro); };
 $("#browseBtn").onclick = () => announce("系统会把你的选择映射到八个性情维度，再找出性情最相近的人物。没有标准答案，请选择最像真实自己的反应。", 6200);
 
-function renderQ() {
+function renderQ(lock) {
   const q = QS[idx], n = idx + 1, total = QS.length, pct = Math.round(n / total * 100);
   $("#stageLabel").textContent = (TAG_EMOJI[q.tag] || "🌙") + " " + q.tag;
   $("#progressText").textContent = n + " / " + total;
@@ -317,11 +353,13 @@ function renderQ() {
   $("#prevBtn").disabled = idx === 0;
   $("#nextBtn").disabled = answers[idx] === null;
   $("#nextBtn").textContent = idx === total - 1 ? "生成档案" : "下一题";
-  $("#autoHint").textContent = answers[idx] === null ? "选择后自动进入下一题" : "本题已选择，可重新选择";
+  $("#autoHint").textContent = answers[idx] === null ? "选择后自动进入下一题，也可点「下一题」" : "本题已选择，可改选";
   $("#autoHint").classList.toggle("active", answers[idx] !== null);
   $$(".answer").forEach(btn => btn.onclick = () => selectAnswer(+btn.dataset.i));
+  choiceLockUntil = lock ? Date.now() + 260 : 0;
 }
 function selectAnswer(i) {
+  if (Date.now() < choiceLockUntil) return;
   answers[idx] = i;
   const list = $$(".answer");
   list.forEach(x => x.classList.remove("selected"));
@@ -330,15 +368,15 @@ function selectAnswer(i) {
   $("#autoHint").textContent = idx === QS.length - 1 ? "已选择，正在生成人物档案…" : "已选择，正在进入下一题…";
   $("#autoHint").classList.add("active");
   clearTimeout(advanceTimer);
-  advanceTimer = setTimeout(advance, 420);
+  advanceTimer = setTimeout(advance, 650);
 }
 function advance() {
   clearTimeout(advanceTimer);
   if (answers[idx] === null) return;
-  if (idx < QS.length - 1) { idx++; renderQ(); requestAnimationFrame(() => questionSection.scrollIntoView({ behavior: "smooth", block: "start" })); }
+  if (idx < QS.length - 1) { idx++; renderQ(true); requestAnimationFrame(() => questionSection.scrollIntoView({ behavior: "smooth", block: "start" })); }
   else finish();
 }
-$("#prevBtn").onclick = () => { if (idx > 0) { idx--; renderQ(); } else { setChrome(false); show(intro); } };
+$("#prevBtn").onclick = () => { clearTimeout(advanceTimer); if (idx > 0) { idx--; renderQ(); } else { setChrome(false); show(pref); } };
 $("#nextBtn").onclick = advance;
 document.addEventListener("keydown", e => {
   if (questionSection.classList.contains("hidden")) return;
@@ -351,7 +389,9 @@ function tally() {
   const s = {}; ORDER.forEach(k => s[k] = 0);
   answers.forEach((a, i) => { const o = QS[i].os[a]; if (!o) return; s[o[1]] += o[2]; s[o[3]] += o[4]; s[o[5]] += o[6]; });
   const all = ORDER.map(k => [k, s[k]]).sort((a, b) => b[1] - a[1]);
-  return { pool: all, all };
+  const wanted = genderPref === "female" ? "女" : genderPref === "male" ? "男" : null;
+  const pool = wanted ? all.filter(x => ARCH[x[0]].gender === wanted) : all.slice();
+  return { pool, all };
 }
 function buildRadarSvg(dims) {
   const n = dims.length, cx = 230, cy = 228, R = 142, labelR = R + 34;
@@ -383,17 +423,19 @@ function buildRadarSvg(dims) {
 }
 
 function finish() {
-  const { pool, all } = tally(), total = pool.reduce((n, x) => n + x[1], 0);
-  const top = pool[0];
-  const second = pool[1] || all.find(x => x[0] !== top[0]) || top;
-  const third = pool[2] || all.find(x => x[0] !== top[0] && x[0] !== second[0]) || second;
+  const { pool, all } = tally();
+  const top = pool[0] || all[0];
+  const backup = all.filter(x => x[0] !== top[0]);
+  const second = pool[1] || backup[0] || top;
+  const third = pool[2] || backup.find(x => x[0] !== second[0]) || second;
   const a = ARCH[top[0]], b = ARCH[second[0]], c = ARCH[third[0]];
   const totalAll = all.reduce((n, x) => n + x[1], 0);
-  const leadRatio = (top[1] - second[1]) / totalAll;
+  const leadRatio = (top[1] - (backup[0] || top)[1]) / totalAll;
   const match = Math.min(97, Math.max(76, Math.round(76 + leadRatio * 100)));
   const dims = DIM.map((label, i) => { const base = a.dims[i]; const bump = Math.round((b.dims[i] - base) * .14 + (c.dims[i] - base) * .07); return [label, Math.max(20, Math.min(100, base + bump))]; });
-  resultData = { a, b, c, match, dims };
+  resultData = { a, b, c, match, dims }; lastExport = null;
 
+  $("#resultSub").textContent = "你的历史人物匹配结果" + (genderPref === "female" ? " · 女性人物优先" : genderPref === "male" ? " · 男性人物优先" : "");
   $("#resultName").textContent = a.name;
   $("#resultTitle").textContent = a.title;
   $("#resultAvatar").src = a.img;
@@ -479,29 +521,76 @@ function captureWholeResult() {
   return canvas;
 }
 const phoneSaveMode = () => matchMedia("(max-width:900px)").matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+const isWeChat = () => /MicroMessenger/i.test(navigator.userAgent);
 const canShareFile = file => { try { return typeof navigator.share === "function" && typeof navigator.canShare === "function" && navigator.canShare({ files: [file] }); } catch (e) { return false; } };
-let savePreviewUrl = "";
-function closeSaveModal() { const modal = $("#saveModal"); modal.classList.add("hidden"); $("#savePreview").removeAttribute("src"); if (savePreviewUrl) { URL.revokeObjectURL(savePreviewUrl); savePreviewUrl = ""; } }
-function showSaveModal(blob) { closeSaveModal(); savePreviewUrl = URL.createObjectURL(blob); $("#savePreview").src = savePreviewUrl; $("#saveModal").classList.remove("hidden"); $("#saveModal").scrollTop = 0; announce("请长按完整结果图保存到相册"); }
+
+function closeSaveModal() { const modal = $("#saveModal"); modal.classList.add("hidden"); $("#savePreview").removeAttribute("src"); }
+function openSaveModal(mode) {
+  if (!lastExport) return;
+  $("#savePreview").src = lastExport.dataUrl;
+  $("#saveDownload").href = lastExport.dataUrl;
+  $("#saveDownload").download = lastExport.saveName;
+  $("#saveTip").textContent = isWeChat()
+    ? "微信内请长按下方图片，选择「保存图片」或「发送给朋友」；也可以点右上角 ··· 把本页分享给好友。"
+    : (mode === "share"
+      ? "长按下方图片即可转发给好友；或点下面的按钮再次调起系统分享。"
+      : "长按下方图片保存到相册；或点下面的按钮直接保存高清图片。");
+  $("#saveModalTitle").textContent = mode === "share" ? "分享完整结果图" : "保存完整结果图";
+  $("#saveModal").classList.remove("hidden"); $("#saveModal").scrollTop = 0;
+  announce(isWeChat() ? "长按图片保存或转发给好友" : "长按图片即可保存或转发");
+}
+async function buildExport() {
+  const canvas = captureWholeResult();
+  const pngBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+  if (!pngBlob) throw new Error("empty image");
+  const jpgBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.9));
+  if (!jpgBlob) throw new Error("empty jpeg");
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+  const base = "如果生在古代你是哪位名人-" + resultData.a.name + "-完整结果";
+  return {
+    pngBlob, jpgBlob, dataUrl,
+    pngName: base + ".png", saveName: base + ".jpg",
+    pngFile: new File([pngBlob], base + ".png", { type: "image/png" }),
+    jpgFile: new File([jpgBlob], base + ".jpg", { type: "image/jpeg" })
+  };
+}
+async function ensureExport() { if (!lastExport) lastExport = await buildExport(); return lastExport; }
 function downloadOnComputer(blob, fileName) { const url = URL.createObjectURL(blob), link = document.createElement("a"); link.href = url; link.download = fileName; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
-function refreshExportLabel() { const button = $("#exportBtn"); if (button && !button.disabled) button.textContent = phoneSaveMode() ? "保存到手机相册" : "下载完整结果图"; }
+function refreshExportLabel() { const button = $("#exportBtn"); if (button && !button.disabled) button.textContent = phoneSaveMode() ? "保存结果图到手机" : "下载完整结果图"; }
+function shareFallbackText() { if (!resultData) return ""; const { a, match } = resultData; return "【如果生在古代你是哪位名人】我最像 " + a.name + "（" + match + "%）· " + a.tags.join(" / "); }
+async function trySystemShare(file) {
+  if (!canShareFile(file)) return false;
+  try { await navigator.share({ files: [file], title: "如果生在古代你是哪位名人", text: shareFallbackText() }); announce("已调起系统分享"); return true; }
+  catch (e) { if (e && e.name === "AbortError") return true; return false; }
+}
+
 $("#saveModalClose").onclick = closeSaveModal;
 $("#saveModal").onclick = event => { if (event.target === $("#saveModal")) closeSaveModal(); };
+$("#saveDownload").onclick = () => { announce(isWeChat() ? "微信内请长按上方图片保存到相册" : "已开始保存图片"); };
+$("#saveShare").onclick = async () => {
+  if (!lastExport) return;
+  if (await trySystemShare(lastExport.jpgFile)) closeSaveModal();
+  else announce(isWeChat() ? "请长按上方图片，选择「发送给朋友」" : "请长按上方图片转发给好友");
+};
 $("#exportBtn").onclick = async () => {
   if (!resultData) { announce("请先完成测试"); return; }
-  const button = $("#exportBtn"), mobile = phoneSaveMode();
-  button.disabled = true; button.textContent = "正在生成…";
+  const button = $("#exportBtn"); button.disabled = true; button.textContent = "正在生成…";
   try {
-    const canvas = captureWholeResult(), blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
-    if (!blob) throw new Error("empty image");
-    const fileName = "如果生在古代你是哪位名人-" + resultData.a.name + "-完整结果.png", file = new File([blob], fileName, { type: "image/png" });
-    if (mobile) {
-      if (canShareFile(file)) { try { await navigator.share({ files: [file], title: "保存人物档案" }); announce("已交给系统保存"); return; } catch (e) { if (e && e.name === "AbortError") return; } }
-      showSaveModal(blob); return;
-    }
-    downloadOnComputer(blob, fileName); announce("完整结果图已下载");
+    const exp = await ensureExport();
+    if (phoneSaveMode() || isWeChat()) { openSaveModal("save"); return; }
+    downloadOnComputer(exp.pngBlob, exp.pngName); announce("完整结果图已下载");
   } catch (e) { console.error(e); announce("图片生成失败，请刷新后重试"); }
   finally { button.disabled = false; refreshExportLabel(); }
+};
+$("#shareBtn").onclick = async () => {
+  if (!resultData) { announce("请先完成测试"); return; }
+  const button = $("#shareBtn"); button.disabled = true; button.textContent = "正在生成…";
+  try {
+    const exp = await ensureExport();
+    if (await trySystemShare(exp.jpgFile)) return;
+    openSaveModal("share");
+  } catch (e) { console.error(e); announce("图片生成失败，请刷新后重试"); }
+  finally { button.disabled = false; button.textContent = "分享给好友"; }
 };
 refreshExportLabel(); window.addEventListener("resize", refreshExportLabel);
 $("#copyBtn").onclick = () => {
@@ -512,7 +601,8 @@ $("#copyBtn").onclick = () => {
   else { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); announce("分享文案已复制"); } catch (e) { announce("复制失败，请手动选择文本"); } ta.remove(); }
 };
 $("#restartBtn").onclick = () => {
-  idx = 0; answers.fill(null); resultData = null;
+  clearTimeout(advanceTimer);
+  idx = 0; answers.fill(null); resultData = null; lastExport = null; genderPref = "any";
   setChrome(false); show(intro);
 };
 })();
