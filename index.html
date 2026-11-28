@@ -14,7 +14,6 @@
     button{color:inherit}
     h1,h2,p{margin-top:0}
     .shell{width:100%;max-width:680px;margin:auto;padding:20px 16px 56px}
-    .shell.quiz-mode{padding-top:60px}
     .hidden{display:none!important}
     .card,.q-header,.q-body,.top-card,.report-section{background:var(--paper);box-shadow:var(--shadow);border:1px solid rgba(107,93,184,.08)}
     .card{border-radius:24px;padding:24px 22px;margin-bottom:18px}
@@ -333,7 +332,7 @@ try {
 const accessParam = new URLSearchParams(location.search).get("code");
 if (accessParam) { $("#accessInput").value = accessParam; setTimeout(unlock, 120); }
 
-function show(el) { [intro, pref, questionSection, result].forEach(x => x.classList.add("hidden")); el.classList.remove("hidden"); $("#appShell").classList.toggle("quiz-mode", el === questionSection); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function show(el) { [intro, pref, questionSection, result].forEach(x => x.classList.add("hidden")); el.classList.remove("hidden"); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function setChrome(on) { chrome.classList.toggle("hidden", !on); }
 function beginQuiz() { idx = 0; answers.fill(null); setChrome(true); show(questionSection); renderQ(); }
 $("#startBtn").onclick = () => { setChrome(false); show(pref); };
